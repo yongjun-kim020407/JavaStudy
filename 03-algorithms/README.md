@@ -19,3 +19,23 @@
 6. 다른 접근법과 비교
 
 기존 Binary Search 등 알고리즘 코드는 검토 후 이 영역으로 편입합니다.
+
+## Merge Sort and Inversion Counting
+
+[`MergeSortInversionCount.java`](sort/MergeSortInversionCount.java) implements stable merge sort and counts *strict inversions*: pairs `(i, j)` where `i < j` and `values[i] > values[j]`.
+
+During merge, when the next right-half value is smaller than the current left-half value, it is also smaller than every remaining value in the left half. Therefore, add `mid - i` to the inversion count in one step. Equality is merged from the left first, so duplicate values are not incorrectly counted as inversions.
+
+- Time complexity: `O(n log n)`
+- Auxiliary space: `O(n)`
+- The input array is sorted in place; the inversion count is a `long`.
+
+Run the built-in test cases with JDK 17 or later:
+
+```bash
+cd 03-algorithms/sort
+javac MergeSortInversionCount.java
+java MergeSortInversionCount
+```
+
+The examples cover mixed values, reverse order, duplicates, negative values, empty and single-element arrays, already-sorted input, and null rejection.
