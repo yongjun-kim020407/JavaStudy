@@ -19,3 +19,23 @@
 - 한계 및 개선 방향
 
 기존 KNN, K-Means 등 학습 코드는 이 영역의 기준에 맞춰 정리합니다.
+
+
+## Classification evaluation metrics (from scratch)
+
+`evaluation_metrics.py` implements a small, dependency-free evaluation module for integer class labels.
+
+- **Confusion matrix:** rows represent actual labels; columns represent predicted labels.
+- **Accuracy:** total correct predictions divided by the number of samples.
+- **Precision / recall / F1:** calculated per class using one-vs-rest counts.
+- **Macro-F1:** unweighted mean of per-class F1, making each class contribute equally.
+- A zero denominator produces `0.0`; mismatched or empty inputs raise `ValueError`.
+
+Run the example and tests with Python 3.10+:
+
+```bash
+python evaluation_metrics.py
+python -m unittest -v test_evaluation_metrics.py
+```
+
+The tests cover matrix orientation, accuracy, macro-F1, zero-division behavior, and invalid inputs. This is an educational implementation; compare its output with a trusted library such as scikit-learn when validating a production experiment.
