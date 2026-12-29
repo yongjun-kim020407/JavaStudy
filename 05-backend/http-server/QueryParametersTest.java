@@ -30,7 +30,7 @@ public final class QueryParametersTest {
         expectUnsupported(() -> parsed.get("tag").add("duplicate"),
                 "value lists should be immutable");
 
-        System.out.println("All QueryParameters tests passed (9 checks).");
+        System.out.println("All QueryParameters tests passed (11 checks).");
     }
 
     private static void check(boolean condition, String message) {
