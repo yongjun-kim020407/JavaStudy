@@ -59,3 +59,27 @@ curl -i http://127.0.0.1:8080/health
 실습이 독립 실행 가능한 단계에 도달하면 별도 프로젝트 구조(src/main/java, src/test/java, 빌드 설정)를 사용하고, API 명세·실행 방법·테스트 결과를 README에 기록합니다.
 
 현재는 학습 영역을 준비하는 단계이며, 완성하지 않은 기술을 사용 경험으로 과장하지 않습니다.
+
+## 실습: HTTP 쿼리 파라미터 파싱
+
+[QueryParameters.java](./http-server/QueryParameters.java)는 URL의 raw query 문자열을 UTF-8로 디코딩해 Map<String, List<String>>으로 변환하는 독립 유틸리티입니다. 컨트롤러에서 검색·필터·페이지네이션 파라미터를 다룰 때 필요한 기본 규칙을 연습합니다.
+
+### 동작 규칙
+
+- q=hello+world: +를 공백으로 디코딩합니다.
+- tag=java&tag=spring: 중복 키의 값을 입력 순서대로 모두 보존합니다.
+- flag와 empty=: 값이 없는 파라미터를 빈 문자열로 표현합니다.
+- UTF-8 퍼센트 인코딩을 지원하며, 잘못된 퍼센트 이스케이프는 IllegalArgumentException으로 거부합니다.
+- 반환 맵과 값 목록은 수정할 수 없도록 불변으로 제공합니다.
+
+### 실행 및 테스트
+
+```bash
+mkdir -p out
+javac --release 17 -d out \
+  05-backend/http-server/QueryParameters.java \
+  05-backend/http-server/QueryParametersTest.java
+java -cp out QueryParametersTest
+```
+
+테스트는 빈 입력, 공백 디코딩, 중복 키 순서, 빈 값, UTF-8, 인코딩된 구분자, 잘못된 인코딩, 반환 컬렉션의 불변성을 확인합니다. 실제 서버 프레임워크에 연결하기 전, 쿼리 문자열 파싱 규칙만 독립적으로 검증하는 예제입니다.
