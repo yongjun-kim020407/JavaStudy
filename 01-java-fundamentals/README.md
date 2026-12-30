@@ -35,8 +35,35 @@ java -ea -cp 01-java-fundamentals EqualityContractDemo
 
 예제는 두 식별 필드를 기준으로 값 동등성을 정의하고, 서로 다른 인스턴스의 조회와 중복 제거를 assertion으로 검증합니다.
 
+## 실습: try-with-resources와 예외 억제
+
+[TryWithResourcesDemo.java](./exceptions/TryWithResourcesDemo.java)는 `AutoCloseable` 자원이 정상적으로 닫히는 순서와, 본문 예외 및 자원 해제 예외가 동시에 발생했을 때 Java가 이를 보존하는 방식을 보여줍니다.
+
+### 실행
+
+저장소 루트에서 JDK 17 이상으로 실행합니다.
+
+```bash
+javac --release 17 -d out 01-java-fundamentals/exceptions/TryWithResourcesDemo.java
+java -cp out TryWithResourcesDemo
+```
+
+정상 실행 시 `All try-with-resources checks passed.`가 출력됩니다.
+
+### 핵심 개념
+
+- **자동 해제:** `try (...)`에 선언한 `AutoCloseable` 자원은 블록을 벗어날 때 자동으로 `close()`가 호출됩니다.
+- **역순 종료:** 여러 자원을 선언하면 선언의 역순으로 닫힙니다. 두 번째 자원이 먼저 닫히고 첫 번째 자원이 나중에 닫힙니다.
+- **주 예외와 억제 예외:** 본문에서 예외가 발생한 뒤 `close()`에서도 예외가 발생하면 본문 예외가 주 예외로 유지되고, 해제 중 발생한 예외는 `getSuppressed()`로 조회할 수 있습니다.
+- **본문 예외가 없는 경우:** `close()`에서 발생한 예외가 그대로 주 예외가 됩니다.
+- **실무 적용:** 파일, 소켓, DB 연결처럼 명시적 해제가 필요한 자원에 사용하면 누수 위험을 줄이고 예외 정보를 잃지 않을 수 있습니다.
+
+예제는 자원 종료 순서, 본문 예외와 해제 예외의 동시 발생, 해제 예외만 발생하는 경우를 별도로 검증합니다.
+
 ## 코드 작성 기준
+
 각 예제는 학습 목표와 실행 방법을 명확히 하고, 핵심 개념을 주석과 설명으로 남깁니다.
 
 ## 기존 코드
+
 기존 최상위 Java 연습 파일 중 문법·객체지향 관련 코드는 검토 후 이 영역으로 편입할 예정입니다.
