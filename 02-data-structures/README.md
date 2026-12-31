@@ -45,5 +45,34 @@ java CircularQueueDemo
 
 정상 실행 시 `All CircularQueueDemo checks passed.`가 출력됩니다. 테스트는 빈 큐, FIFO 순서, 원형 인덱스 래핑, 가득 찬 큐, null 입력, 잘못된 용량을 확인합니다.
 
+## 힙: 배열 기반 이진 최소 힙
+
+[heaps/BinaryMinHeapDemo.java](heaps/BinaryMinHeapDemo.java)는 최소 힙을 직접 구현한 실행 가능한 예제입니다. 루트에는 항상 가장 작은 값이 위치하며, 우선순위 큐와 다익스트라 같은 그래프 알고리즘의 핵심 자료구조입니다.
+
+- 부모 인덱스: `(i - 1) / 2`
+- 왼쪽 자식: `2 * i + 1`
+- 오른쪽 자식: `2 * i + 2`
+- 삽입 후 `siftUp`으로 부모와 비교하며 위로 이동합니다.
+- 최솟값 삭제 후 마지막 원소를 루트로 옮기고 `siftDown`으로 힙 속성을 복구합니다.
+- 중복값을 허용하며, 빈 힙에서 `peek` 또는 `removeMin`을 호출하면 `NoSuchElementException`을 던집니다.
+
+| 연산 | 시간 복잡도 |
+|---|---:|
+| add | O(log n) |
+| peek | O(1) |
+| removeMin | O(log n) |
+| size / isEmpty | O(1) |
+
+### 실행 및 자체 테스트
+
+JDK 17 이상에서 다음 명령을 실행합니다.
+
+```bash
+javac BinaryMinHeapDemo.java
+java BinaryMinHeapDemo
+```
+
+정상 실행 시 `All BinaryMinHeapDemo checks passed.`가 출력됩니다. 테스트는 빈 힙 예외, 삽입 후 크기, 최솟값 확인, 중복값과 음수를 포함한 오름차순 삭제, 단일 원소 처리를 확인합니다.
+
 ## 기존 코드
 기존 Stack, LRU Cache 등 관련 코드는 실행 및 설명을 보강한 뒤 이 영역으로 편입할 예정입니다.
