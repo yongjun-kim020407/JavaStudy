@@ -39,3 +39,29 @@ java MergeSortInversionCount
 ```
 
 The examples cover mixed values, reverse order, duplicates, negative values, empty and single-element arrays, already-sorted input, and null rejection.
+
+
+## Topological Sort with Kahn's Algorithm
+
+[`TopologicalSortKahn.java`](graph/TopologicalSortKahn.java) orders the vertices of a directed acyclic graph (DAG) so that every edge `u -> v` places `u` before `v`.
+
+The implementation:
+- Builds an adjacency list and computes each vertex's indegree.
+- Starts with all zero-indegree vertices in a min-priority queue.
+- Repeatedly removes a ready vertex, appends it to the result, and decreases the indegree of its outgoing neighbors.
+- Detects a directed cycle when fewer than `V` vertices can be processed.
+
+The priority queue makes the result deterministic when several vertices are available. Parallel edges are supported because each edge contributes one indegree increment and one decrement.
+
+- Time complexity: `O((V + E) log V)` with the priority queue.
+- Space complexity: `O(V + E)`.
+
+Run the built-in checks with JDK 17 or later:
+
+```bash
+cd 03-algorithms/graph
+javac TopologicalSortKahn.java
+java TopologicalSortKahn
+```
+
+The checks cover a DAG with multiple valid choices, disconnected vertices, an empty graph, parallel edges, cycles, self-loops, and invalid input.
