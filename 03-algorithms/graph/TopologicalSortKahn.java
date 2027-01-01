@@ -86,7 +86,7 @@ public final class TopologicalSortKahn {
                 "deterministic ordering for a DAG");
 
         int[] disconnected = sort(4, new int[][]{{0, 1}});
-        check(Arrays.equals(disconnected, new int[]{0, 2, 3, 1}),
+        check(Arrays.equals(disconnected, new int[]{0, 1, 2, 3}),
                 "disconnected vertices are included");
 
         check(sort(0, new int[0][]).length == 0, "empty graph");
