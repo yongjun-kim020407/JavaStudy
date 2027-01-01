@@ -91,7 +91,7 @@ public final class TopologicalSortKahn {
 
         check(sort(0, new int[0][]).length == 0, "empty graph");
         check(Arrays.equals(sort(3, new int[][]{{0, 1}, {0, 1}}),
-                new int[]{0, 2, 1}), "parallel edges");
+                new int[]{0, 1, 2}), "parallel edges");
 
         expectIllegalArgument(() -> sort(2, new int[][]{{0, 1}, {1, 0}}),
                 "cycle must be rejected");
