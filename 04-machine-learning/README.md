@@ -39,3 +39,22 @@ python -m unittest -v test_evaluation_metrics.py
 ```
 
 The tests cover matrix orientation, accuracy, macro-F1, zero-division behavior, and invalid inputs. This is an educational implementation; compare its output with a trusted library such as scikit-learn when validating a production experiment.
+
+
+## Stratified train/test split
+
+`stratified_split.py` provides a deterministic, dependency-free split for classification datasets. Unlike a plain random split, it allocates test examples within each class so minority classes remain represented in both training and test data.
+
+- Samples and labels stay aligned; the function returns `X_train, X_test, y_train, y_test`.
+- `test_size` must be strictly between 0 and 1; `seed` makes the split reproducible.
+- Every class needs at least two samples. A class with one sample raises `ValueError` because it cannot appear in both partitions.
+- Per-class test counts are rounded and clamped to at least one and at most class-size minus one. For very small classes this means the exact requested ratio may not be achievable.
+
+Run with Python 3.10+:
+
+```bash
+python stratified_split.py
+python -m unittest -v test_stratified_split.py
+```
+
+This is an educational helper, not a replacement for a thoroughly validated production data-splitting library. Keep all preprocessing and model fitting inside the training partition to avoid data leakage.
