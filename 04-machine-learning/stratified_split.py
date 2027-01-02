@@ -1,4 +1,4 @@
-""""Deterministic stratified train/test splitting without third-party dependencies."""
+"""Deterministic stratified train/test splitting without third-party dependencies."""
 from __future__ import annotations
 
 import random
